@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TH LOC | Locação de Serviços</title>
+
+    <style>
+
+        /* CONFIGURAÇÕES GERAIS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #101820;
+            color: white;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            background: #080d12;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #d6a832;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #e0b33f;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        header nav a:hover {
+            color: #e0b33f;
+        }
+
+        /* PÁGINA INICIAL */
+
+        .inicio {
+            min-height: 550px;
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.75),
+                    rgba(0,0,0,.85)
+                ),
+                url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600")
+                center/cover;
+        }
+
+        .inicio h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .inicio h1 span {
+            color: #e0b33f;
+        }
+
+        .inicio p {
+            max-width: 700px;
+            font-size: 19px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        /* BOTÕES */
+
+        .botao {
+            background: #d6a832;
+            color: #101820;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .botao:hover {
+            background: white;
+            transform: scale(1.04);
+        }
+
+        /* ÁREA DE SERVIÇOS */
+
+        .servicos {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .servicos h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .servicos h2 span {
+            color: #e0b33f;
+        }
+
+        .subtitulo {
+            color: #bbb;
+            margin-bottom: 45px;
+        }
+
+        .lista-servicos {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 350px));
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .servico {
+            background: #1c2934;
+            padding: 40px 25px;
+            border: 1px solid #394957;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .servico:hover {
+            transform: translateY(-8px);
+            border-color: #e0b33f;
+        }
+
+        .icone {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .servico h3 {
+            margin-bottom: 15px;
+            color: #e0b33f;
+            font-size: 23px;
+        }
+
+        .servico p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .servico button {
+            background: transparent;
+            color: #e0b33f;
+            border: 1px solid #e0b33f;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .servico button:hover {
+            background: #e0b33f;
+            color: #101820;
+        }
+
+        /* JANELA DE DETALHES */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.70);
+            backdrop-filter: blur(9px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .conteudo-modal {
+            background: #182630;
+            border: 2px solid #d6a832;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+            position: relative;
+            animation: aparecer 0.3s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                transform: scale(.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fechar {
+            position: absolute;
+            right: 18px;
+            top: 12px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #e0b33f;
+        }
+
+        .conteudo-modal h2 {
+            color: #e0b33f;
+            margin-bottom: 20px;
+        }
+
+        .conteudo-modal p {
+            line-height: 1.7;
+            color: #ddd;
+            margin-bottom: 25px;
+        }
+
+        .conteudo-modal h3 {
+            margin-bottom: 15px;
+            color: #e0b33f;
+        }
+
+        .conteudo-modal input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #53616b;
+            border-radius: 6px;
+            background: #101820;
+            color: white;
+            font-size: 15px;
+        }
+
+        .conteudo-modal input::placeholder {
+            color: #aaa;
+        }
+
+        .conteudo-modal .botao {
+            width: 100%;
+            font-size: 15px;
+        }
+
+        /* CONTATO */
+
+        .contato {
+            padding: 70px 10%;
+            background: #080d12;
+            text-align: center;
+        }
+
+        .contato h2 {
+            color: #e0b33f;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .contato p {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #05090d;
+            color: #aaa;
+        }
+
+        /* CELULARES */
+
+        @media(max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+                padding: 20px 10px;
+            }
+
+            header nav a {
+                margin: 0 8px;
+                font-size: 13px;
+            }
+
+            .inicio {
+                min-height: 500px;
+                padding: 70px 7%;
+            }
+
+            .inicio h1 {
+                font-size: 38px;
+            }
+
+            .inicio p {
+                font-size: 16px;
+            }
+
+            .servicos h2 {
+                font-size: 29px;
+            }
+
+            .conteudo-modal {
+                padding: 30px 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <div class="logo">
+            TH LOC
+        </div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+    </header>
+
+
+    <!-- INÍCIO -->
+
+    <section class="inicio" id="inicio">
+
+        <h1>
+            Bem-vindo à <span>TH LOC</span>
+        </h1>
+
+        <p>
+            A TH LOC oferece soluções em locação de serviços,
+            conectando você ao que precisa com praticidade,
+            confiança e qualidade.
+
+            Nosso objetivo é proporcionar um atendimento
+            rápido, eficiente e de acordo com sua necessidade.
+        </p>
+
+        <a href="#servicos" class="botao">
+            CONHEÇA NOSSOS SERVIÇOS
+        </a>
+
+    </section>
+
+
+    <!-- SERVIÇOS -->
+
+    <section class="servicos" id="servicos">
+
+        <h2>
+            NOSSOS <span>SERVIÇOS</span>
+        </h2>
+
+        <p class="subtitulo">
+            Escolha o serviço desejado e saiba mais sobre ele.
+        </p>
+
+
+        <div class="lista-servicos">
+
+            <!-- SERVIÇO 1 -->
+
+            <div class="servico">
+
+                <div class="icone">
+                    🚜
+                </div>
+
+                <h3>
+                    Locação de Máquinas
+                </h3>
+
+                <p>
+                    Máquinas para facilitar seus trabalhos
+                    e atender diferentes necessidades.
+                </p>
+
+                <button onclick="abrirServico('maquinas')">
+                    VER DETALHES
+                </button>
+
+            </div>
+
+
+            <!-- SERVIÇO 2 -->
+
+            <div class="servico">
+
+                <div class="icone">
+                    🚚
+                </div>
+
+                <h3>
+                    Locação de Veículos
+                </h3>
+
+                <p>
+                    Opções de veículos para diferentes
+                    necessidades e tipos de serviço.
+                </p>
+
+                <button onclick="abrirServico('veiculos')">
+                    VER DETALHES
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JANELA DE DETALHES -->
+
+    <div class="modal" id="modal">
+
+        <div class="conteudo-modal">
+
+            <span class="fechar" onclick="fecharModal()">
+                &times;
+            </span>
+
+            <h2 id="tituloServico"></h2>
+
+            <p id="descricaoServico"></p>
+
+            <h3>
+                Solicite seu orçamento
+            </h3>
+
+            <form onsubmit="enviarWhatsApp(event)">
+
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Digite seu nome completo"
+                    maxlength="100"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="cidade"
+                    placeholder="Digite sua cidade"
+                    maxlength="100"
+                    required
+                >
+
+                <button type="submit" class="botao">
+                    SOLICITAR PELO WHATSAPP
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTATO -->
+
+    <section class="contato" id="contato">
+
+        <h2>
+            FALE COM A TH LOC
+        </h2>
+
+        <p>
+            Precisa de um serviço ou deseja tirar dúvidas?
+
+            Entre em contato conosco!
+        </p>
+
+        <a
+            href="https://wa.me/5531998791601"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="botao"
+        >
+            FALAR PELO WHATSAPP
+        </a>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        © 2026 TH LOC - Todos os direitos reservados.
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // INFORMAÇÕES DOS SERVIÇOS
+
+        const servicos = {
+
+            maquinas: {
+
+                nome: "Locação de Máquinas",
+
+                descricao:
+                    "Oferecemos opções de locação de máquinas " +
+                    "para diferentes tipos de trabalhos e necessidades. " +
+                    "Entre em contato para consultar os equipamentos " +
+                    "disponíveis, valores e condições de locação."
+
+            },
+
+            veiculos: {
+
+                nome: "Locação de Veículos",
+
+                descricao:
+                    "Trabalhamos com opções de locação de veículos " +
+                    "para atender diferentes necessidades. " +
+                    "Consulte nossa disponibilidade, condições e valores."
+
+            }
+
+        };
+
+
+        // SERVIÇO ESCOLHIDO
+
+        let servicoEscolhido = "";
+
+
+        // ABRIR JANELA
+
+        function abrirServico(tipo) {
+
+            servicoEscolhido = servicos[tipo].nome;
+
+            document.getElementById("tituloServico").innerText =
+                servicos[tipo].nome;
+
+            document.getElementById("descricaoServico").innerText =
+                servicos[tipo].descricao;
+
+            document.getElementById("modal").style.display = "flex";
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        // FECHAR JANELA
+
+        function fecharModal() {
+
+            document.getElementById("modal").style.display = "none";
+
+            document.body.style.overflow = "auto";
+
+        }
+
+
+        // ENVIAR MENSAGEM PARA O WHATSAPP
+
+        function enviarWhatsApp(event) {
+
+            event.preventDefault();
+
+            const nome =
+                document.getElementById("nome").value.trim();
+
+            const cidade =
+                document.getElementById("cidade").value.trim();
+
+
+            // MENSAGEM PERSONALIZADA
+
+            const mensagem =
+                "Olá, sou *" + nome +
+                "* da cidade de *" + cidade +
+                "* e queria fazer um orçamento de *" +
+                servicoEscolhido + "*.";
+
+
+            // NÚMERO DA TH LOC
+
+            const telefone = "5531998791601";
+
+
+            // LINK DO WHATSAPP
+
+            const link =
+                "https://wa.me/" + telefone +
+                "?text=" + encodeURIComponent(mensagem);
+
+
+            // ABRIR WHATSAPP
+
+            window.open(link, "_blank");
+
+        }
+
+
+        // FECHAR CLICANDO FORA DA JANELA
+
+        document.getElementById("modal").addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === this) {
+                    fecharModal();
+                }
+
+            }
+        );
+
+
+        // FECHAR COM A TECLA ESC
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                fecharModal();
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
